@@ -2,8 +2,8 @@
 Contributors: robbiehendry
 Tags: bowls, live scores, display board, sports, scoreboard
 Requires at least: 5.8
-Tested up to: 7.1
-Stable tag: 1.0.1
+Tested up to: 7.2
+Stable tag: 1.0.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -81,6 +81,10 @@ No. Display boards and tournament scoreboards are publicly accessible via share 
 
 == Changelog ==
 
+= 1.0.2 =
+* Fixed: the WEBA Score Board block showed in the editor but was blank on the published page
+* Tested with WordPress 7.2
+
 = 1.0.1 =
 * Resubmission
 
@@ -88,6 +92,9 @@ No. Display boards and tournament scoreboards are publicly accessible via share 
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Fixes the WEBA Score Board block showing blank on published pages.
 
 = 1.0.1 =
 Resubmission.

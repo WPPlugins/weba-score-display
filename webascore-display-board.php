@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WEBA Score Display
  * Description: Embed a live WEBA Score display board or tournament scoreboard on any page using a shortcode. No user interaction required — just paste your share code.
- * Version:     1.0.1
+ * Version:     1.0.2
  * Author:      WEBA Score
  * Author URI:  https://webascore.co.uk
  * License:     GPL v2 or later
@@ -14,7 +14,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'WEBASCORE_BOARD_VERSION', '1.0.1' );
+define( 'WEBASCORE_BOARD_VERSION', '1.0.2' );
 define( 'WEBASCORE_APP_URL', 'https://app.webascore.co.uk' );
 
 // ---------------------------------------------------------------------------
@@ -223,7 +223,9 @@ function webascore_board_settings_page() {
 // Gutenberg block
 // ---------------------------------------------------------------------------
 
-add_action( 'enqueue_block_editor_assets', 'webascore_board_register_block' );
+// Must run on every request, not just in the editor: the block is rendered by
+// PHP, so if it is not registered on the public page visitors see nothing.
+add_action( 'init', 'webascore_board_register_block' );
 
 function webascore_board_register_block() {
 	wp_register_script(
